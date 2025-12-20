@@ -36,7 +36,7 @@
 
 نکته 2: سیستم باید به VPN وصل باشد(برای ارتباط با Telegram Bot API) .
 
-توضیح api ها: (مثال تمامی API ها به صورت postman collection در قالب فایل json در github repository در دسترس است) 
+توضیح api ها: (مثال تمامی API ها به صورت postman collection در قالب فایل json با نام Food service.postman_collection.json در github repository در دسترس است) 
 
 بخش Food controller 
   - Endpoint: POST /api/admin/foods/save
