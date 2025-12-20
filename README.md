@@ -22,7 +22,10 @@
 1. نصب MySQL و ایجاد دیتابیس food_service و food_service_test 
 2. تنظیم فایل application.properties و applicatioon-test.properties
 
-توضیح api ها: (مثال تمامی API ها به صورت postman collection در قالب فایل json در github repository در دسترس است)  
+توضیح api ها: (مثال تمامی API ها به صورت postman collection در قالب فایل json در github repository در دسترس است) 
+
+نکته: قبل از هر کاری در برنامه لاگین کرده و توکن jwt رو در هدر authorization قرار بدید. 
+
 بخش Food controller 
   - Endpoint: POST /api/admin/foods/save
   ذخیره غذای جدید در دیتابیس
