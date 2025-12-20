@@ -1,5 +1,6 @@
 package ir.bahmansabz.food_service.service.food;
 
+import ir.bahmansabz.food_service.exception.DuplicateInfoException;
 import ir.bahmansabz.food_service.exception.NoElementFoundException;
 import ir.bahmansabz.food_service.model.Food;
 import ir.bahmansabz.food_service.repository.FoodRepository;
@@ -23,6 +24,10 @@ public class FoodServiceImpl implements FoodService {
 
     @Override
     public Food save(Food food) {
+        Optional<Food> byName = findByName(food.getName());
+        if (byName.isPresent()) {
+            throw new DuplicateInfoException();
+        }
         return foodRepository.save(food);
     }
 
@@ -31,6 +36,9 @@ public class FoodServiceImpl implements FoodService {
         Optional<Food> byId = foodRepository.findById(food.getId());
         if (byId.isPresent()) {
             Food foodById = byId.get();
+            if (foodById.getName().equals(food.getName())) {
+                throw new DuplicateInfoException();
+            }
             foodById.setName(food.getName());
             return foodRepository.save(foodById);
         }
