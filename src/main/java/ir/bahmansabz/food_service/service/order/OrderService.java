@@ -29,4 +29,8 @@ public interface OrderService {
     Page<Order> findAll(int page,int size);
 
     long countFoodOrders(String foodName);
+
+    void deleteAll();
+
+    void save(Order order);
 }

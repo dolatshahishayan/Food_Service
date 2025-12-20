@@ -6,4 +6,6 @@ public interface AdminService {
     Admin save(Admin admin);
 
     long count();
+
+    void deleteAll();
 }

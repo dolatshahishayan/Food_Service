@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 public class OrderController {
     private final OrderService orderService;
 
-    @GetMapping("/search-orders")
+    @PostMapping("/search-orders")
     @Operation(summary = "Search orders", description = "Search among orders with filters")
     public ResponseEntity<Page<Order>> searchOrders(@RequestBody OrderFilter orderFilter, @RequestParam int page, @RequestParam int size) {
         return ResponseEntity.ok(orderService.findOrders(orderFilter, page, size));

@@ -86,6 +86,16 @@ public class OrderServiceImpl implements OrderService {
         );
     }
 
+    @Override
+    public void deleteAll() {
+        orderRepository.deleteAll();
+    }
+
+    @Override
+    public void save(Order order) {
+        orderRepository.save(order);
+    }
+
 
     @Override
     public Page<Order> findAll(int page, int size) {

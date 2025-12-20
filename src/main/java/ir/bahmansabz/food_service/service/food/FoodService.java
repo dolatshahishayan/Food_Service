@@ -19,4 +19,6 @@ public interface FoodService {
     Optional<Food> findByName(String name);
 
     long count();
+
+    void deleteAll();
 }

@@ -25,5 +25,10 @@ public class AdminServiceImpl implements AdminService {
     public long count() {
         return adminRepository.count();
     }
+
+    @Override
+    public void deleteAll() {
+        adminRepository.deleteAll();
+    }
 }
 

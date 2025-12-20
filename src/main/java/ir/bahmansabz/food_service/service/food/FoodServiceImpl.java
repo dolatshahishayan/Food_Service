@@ -56,4 +56,9 @@ public class FoodServiceImpl implements FoodService {
     public long count() {
         return foodRepository.count();
     }
+
+    @Override
+    public void deleteAll() {
+        foodRepository.deleteAll();
+    }
 }
