@@ -4,6 +4,7 @@ import ir.bahmansabz.food_service.model.Admin;
 import ir.bahmansabz.food_service.model.Food;
 import ir.bahmansabz.food_service.service.admin.AdminService;
 import ir.bahmansabz.food_service.service.food.FoodService;
+import ir.bahmansabz.food_service.service.order.OrderService;
 import ir.bahmansabz.food_service.util.JwtUtil;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +39,9 @@ class FoodControllerIntegrationTest {
     private PasswordEncoder passwordEncoder;
 
     @Autowired
+    private OrderService orderService;
+
+    @Autowired
     private AdminService adminService;
 
     @Autowired
@@ -51,6 +55,8 @@ class FoodControllerIntegrationTest {
 
     @BeforeEach
     void setup() {
+        orderService.deleteAll();
+        foodService.deleteAll();
         adminService.deleteAll();
 
         Admin admin = new Admin();
@@ -67,11 +73,6 @@ class FoodControllerIntegrationTest {
         savedFood = foodService.save(food);
     }
 
-    @AfterEach
-    void cleanup() {
-        foodService.deleteAll();
-        adminService.deleteAll();
-    }
 
 
     @Test
@@ -110,7 +111,7 @@ class FoodControllerIntegrationTest {
     @Test
     void deleteFood_shouldReturnSuccessMessage() throws Exception {
         Food food = new Food();
-        food.setName("temp");
+        food.setName("tempTest");
         Food tempFood = foodService.save(food);
 
         mockMvc.perform(delete("/api/admin/foods/delete")
